@@ -1,0 +1,153 @@
+local ADDON_NAME, ns = ...
+
+local UPDATE_INTERVAL = 1
+local DEFAULT_POINT = { "CENTER", "UIParent", "CENTER", 0, 0 }
+
+local WEATHER_NAMES = {
+    [0] = "Clear",
+    [1] = "Rain",
+    [2] = "Snow",
+    [3] = "Sandstorm",
+    [4] = "Miscellaneous",
+}
+
+local frame = CreateFrame("Frame", "KTWAFrame", UIParent, "BackdropTemplate")
+frame:SetSize(280, 66)
+frame:SetFrameStrata("MEDIUM")
+frame:SetClampedToScreen(true)
+frame:SetMovable(true)
+frame:EnableMouse(true)
+frame:RegisterForDrag("LeftButton")
+frame:SetBackdrop({
+    bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile = true, tileSize = 16, edgeSize = 12,
+    insets = { left = 3, right = 3, top = 3, bottom = 3 },
+})
+frame:SetBackdropColor(0, 0, 0, 0.7)
+
+local function CreateLine(index)
+    local line = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    line:SetPoint("TOPLEFT", 8, -6 - (index - 1) * 14)
+    line:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
+    line:SetJustifyH("LEFT")
+    line:SetWordWrap(false)
+    return line
+end
+
+local timeLine = CreateLine(1)
+local weatherLine = CreateLine(2)
+local zoneLine = CreateLine(3)
+local feelsLine = CreateLine(4)
+
+local SNOW = 2
+local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
+local SNOWFLAKE_FRAMES = { ICON_PATH .. "snowflake_base", ICON_PATH .. "snowflake_blue" }
+
+local snowflake = frame:CreateTexture(nil, "OVERLAY")
+snowflake:SetSize(32, 32)
+snowflake:SetPoint("LEFT", frame, "RIGHT", 2, 0)
+snowflake:Hide()
+
+local snowflakeFrame = 1
+
+local function UpdateSnowflake(isSnowing)
+    if not isSnowing then
+        snowflake:Hide()
+        return
+    end
+    snowflakeFrame = 3 - snowflakeFrame
+    snowflake:SetTexture(SNOWFLAKE_FRAMES[snowflakeFrame])
+    snowflake:Show()
+end
+
+local function GetWeather()
+    local weatherType, intensity
+    if C_Weather and C_Weather.GetCurrentWeather then
+        local ok, info = pcall(C_Weather.GetCurrentWeather)
+        if ok and type(info) == "table" then
+            weatherType = info.type or 0
+            intensity = info.intensity or 0
+        end
+    end
+    if not weatherType then
+        intensity = tonumber(GetCVar("weatherDensity"))
+    end
+    return WEATHER_NAMES[weatherType] or "Unknown", intensity, weatherType
+end
+
+ns.GetWeather = GetWeather
+
+local function GetLocation()
+    local instanceName, instanceType, _, _, _, _, _, instanceID = GetInstanceInfo()
+    if instanceType and instanceType ~= "none" and instanceName and instanceName ~= "" then
+        return instanceName, instanceID
+    end
+    local zone = GetRealZoneText()
+    if not zone or zone == "" then
+        zone = GetZoneText()
+    end
+    local mapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    return zone, mapID or instanceID
+end
+
+local function Refresh()
+    timeLine:SetText(("%02d:%02d  Server time"):format(GetGameTime()))
+
+    local weather, density, weatherType = GetWeather()
+    weatherLine:SetText(("%s  |cffaaaaaaDensity:|r %s"):format(weather, density and ("%.2f"):format(density) or "?"))
+    UpdateSnowflake(weatherType == SNOW)
+
+    local name, id = GetLocation()
+    zoneLine:SetText(("%s  |cffaaaaaa(ID %s)|r"):format(name or "?", id or "?"))
+
+    feelsLine:SetText("|cffaaaaaaFeels like:|r " .. (ns.GetFeelsLike and ns.GetFeelsLike() or "no data"))
+end
+
+local elapsed = 0
+frame:SetScript("OnUpdate", function(_, dt)
+    elapsed = elapsed + dt
+    if elapsed >= UPDATE_INTERVAL then
+        elapsed = 0
+        Refresh()
+    end
+end)
+
+frame:SetScript("OnDragStart", function(self)
+    self:StartMoving()
+end)
+
+frame:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    local point, _, relativePoint, x, y = self:GetPoint()
+    KTWA.position = { point, "UIParent", relativePoint, x, y }
+end)
+
+frame:RegisterEvent("ADDON_LOADED")
+frame:SetScript("OnEvent", function(self, event, addon)
+    if addon ~= ADDON_NAME then
+        return
+    end
+    self:UnregisterEvent(event)
+    KTWA = KTWA or {}
+    local p = KTWA.position or DEFAULT_POINT
+    self:ClearAllPoints()
+    self:SetPoint(p[1], p[2], p[3], p[4], p[5])
+    Refresh()
+end)
+
+SlashCmdList["KTWA"] = function(msg)
+    msg = strtrim(msg or ""):lower()
+    if msg == "reset" then
+        KTWA.position = nil
+        frame:ClearAllPoints()
+        frame:SetPoint(unpack(DEFAULT_POINT))
+    elseif msg == "report" then
+        ns.ShowReport()
+    elseif msg == "unit" then
+        ns.ChooseUnit()
+    else
+        frame:SetShown(not frame:IsShown())
+    end
+end
+SLASH_KTWA1 = "/ktwa"
