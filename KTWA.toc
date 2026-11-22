@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Kirin Tor Weather Administration
+## Notes: In-game weather widget
+## Author: Shelinka
+## Version: 0.0.1a
+## IconTexture: Interface\Icons\inv_ammo_snowball
+## SavedVariables: KTWA
+## X-Curse-Project-Name: <placeholder name>
+## X-Curse-Project-ID: <placeholder number>
+
+
