@@ -61,6 +61,27 @@ local function UpdateSnowflake(isSnowing)
     snowflake:Show()
 end
 
+local RAIN = 1
+local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
+local RAIN_FRAMES = { ICON_PATH .. "rain_cloud", ICON_PATH .. "rain_drops" }
+
+local raindrop = frame:CreateTexture(nil, "OVERLAY")
+raindrop:SetSize(32, 32)
+raindrop:SetPoint("LEFT", frame, "RIGHT", 2, 0)
+raindrop:Hide()
+
+local raindropFrame = 1
+
+local function UpdateRaindrop(isRaining)
+    if not isRaining then
+        raindrop:Hide()
+        return
+    end
+    raindropFrame = 3 - raindropFrame
+    raindrop:SetTexture(RAIN_FRAMES[raindropFrame])
+    raindrop:Show()
+end
+
 local function GetWeather()
     local weatherType, intensity
     if C_Weather and C_Weather.GetCurrentWeather then
@@ -97,12 +118,14 @@ local function Refresh()
     local weather, density, weatherType = GetWeather()
     weatherLine:SetText(("%s  |cffaaaaaaDensity:|r %s"):format(weather, density and ("%.2f"):format(density) or "?"))
     UpdateSnowflake(weatherType == SNOW)
+    UpdateRaindrop(weatherType == RAIN)
 
     local name, id = GetLocation()
     zoneLine:SetText(("%s  |cffaaaaaa(ID %s)|r"):format(name or "?", id or "?"))
 
     feelsLine:SetText("|cffaaaaaaFeels like:|r " .. (ns.GetFeelsLike and ns.GetFeelsLike() or "no data"))
 end
+local SNOWFLAKE_FRAMES = { ICON_PATH .. "snowflake_base", ICON_PATH .. "snowflake_blue" }
 
 local elapsed = 0
 frame:SetScript("OnUpdate", function(_, dt)
