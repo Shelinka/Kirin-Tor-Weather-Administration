@@ -21,19 +21,19 @@ frame:RegisterForDrag("LeftButton")
 
 local UI_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\ui\\"
 
-local function SetBGHexColor(texture, hex)
+local function SetBGHexColor(texture, hex, alpha)
     local color = hex:gsub("#", "")
     texture:SetColorTexture(
         tonumber(color:sub(1, 2), 16) / 255,
         tonumber(color:sub(3, 4), 16) / 255,
         tonumber(color:sub(5, 6), 16) / 255,
-        1
+        alpha or 1
     )
 end
 
 local background = frame:CreateTexture(nil, "BACKGROUND")
 background:SetAllPoints(frame)
-SetBGHexColor(background, "#5A67F5")
+SetBGHexColor(background, "#000000", 0.75)
 
 local border = frame:CreateTexture(nil, "ARTWORK")
 border:SetTexture(UI_PATH .. "frame_1")
@@ -43,7 +43,7 @@ border:SetPoint("CENTER")
 local function CreateLine(index)
     local line = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     line:SetPoint("TOPLEFT", 8, -6 - (index - 1) * 14)
-    line:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
+    line:SetPoint("RIGHT", frame, "RIGHT", -48, 0)
     line:SetJustifyH("LEFT")
     line:SetWordWrap(false)
     return line
@@ -60,7 +60,7 @@ local SNOWFLAKE_FRAMES = { ICON_PATH .. "snowflake_base", ICON_PATH .. "snowflak
 
 local snowflake = frame:CreateTexture(nil, "OVERLAY")
 snowflake:SetSize(32, 32)
-snowflake:SetPoint("LEFT", frame, "RIGHT", 2, 0)
+snowflake:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
 snowflake:Hide()
 
 local snowflakeFrame = 1
@@ -77,11 +77,11 @@ end
 
 local RAIN = 1
 local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
-local RAIN_FRAMES = { ICON_PATH .. "rain_cloud", ICON_PATH .. "rain_drops" }
+local RAIN_FRAMES = { ICON_PATH .. "rain1", ICON_PATH .. "rain2" }
 
 local raindrop = frame:CreateTexture(nil, "OVERLAY")
 raindrop:SetSize(32, 32)
-raindrop:SetPoint("LEFT", frame, "RIGHT", 2, 0)
+raindrop:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
 raindrop:Hide()
 
 local raindropFrame = 1
@@ -95,6 +95,29 @@ local function UpdateRaindrop(isRaining)
     raindrop:SetTexture(RAIN_FRAMES[raindropFrame])
     raindrop:Show()
 end
+
+local CLEAR = 0
+local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
+local CLEAR_FRAMES = { ICON_PATH .. "sun_shine", ICON_PATH .. "sun_shine_more" }
+
+local clearframe = frame:CreateTexture(nil, "OVERLAY")
+clearframe:SetSize(32, 32)
+clearframe:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
+clearframe:Hide()
+
+local clearframeFrame = 1
+
+local function UpdateClearframe(isClear)
+    if not isClear then
+        clearframe:Hide()
+        return
+    end
+    clearframeFrame = 3 - clearframeFrame
+    clearframe:SetTexture(CLEAR_FRAMES[clearframeFrame])
+    clearframe:Show()
+end
+
+
 
 local function GetWeather()
     local weatherType, intensity
@@ -133,13 +156,14 @@ local function Refresh()
     weatherLine:SetText(("%s  |cffaaaaaaDensity:|r %s"):format(weather, density and ("%.2f"):format(density) or "?"))
     UpdateSnowflake(weatherType == SNOW)
     UpdateRaindrop(weatherType == RAIN)
+    UpdateClearframe(weatherType == CLEAR)
 
     local name, id = GetLocation()
     zoneLine:SetText(("%s  |cffaaaaaa(ID %s)|r"):format(name or "?", id or "?"))
 
     feelsLine:SetText("|cffaaaaaaFeels like:|r " .. (ns.GetFeelsLike and ns.GetFeelsLike() or "no data"))
 end
-local SNOWFLAKE_FRAMES = { ICON_PATH .. "snowflake_base", ICON_PATH .. "snowflake_blue" }
+
 
 local elapsed = 0
 frame:SetScript("OnUpdate", function(_, dt)
