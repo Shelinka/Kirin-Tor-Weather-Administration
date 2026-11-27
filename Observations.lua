@@ -337,11 +337,39 @@ function ns.GetFeelsLike()
     return temperature .. " | " .. table.concat(details, ", ")
 end
 
+-- logging of all visited zones to know their map IDs and name, some zones will likely have different IDs between retail and forever
+-- this way we can keep track of which zones we still need data from etc.
+local function LogZone()
+    local mapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    if not mapID then
+        return
+    end
+    local mapInfo = C_Map.GetMapInfo and C_Map.GetMapInfo(mapID)
+    local name = mapInfo and mapInfo.name
+    if not name or name == "" then
+        return
+    end
+
+    KTWA.zones = KTWA.zones or {}
+    local zone = KTWA.zones[mapID]
+    if not zone then
+        zone = { name = name, firstVisited = ServerTimestamp() }
+        KTWA.zones[mapID] = zone
+    end
+    zone.name = name
+    if select(2, IsInInstance()) ~= "none" then
+        zone.instance = true
+    end
+end
+
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_LOGIN")
 events:SetScript("OnEvent", function()
     GetStore()
     KTWA.locale = GetLocale() -- so we know what lang set the client uses
     KTWA.client = GetClientInfo()
-    C_Timer.NewTicker(CHECK_INTERVAL, Check)
+    C_Timer.NewTicker(CHECK_INTERVAL, function()
+        LogZone()
+        Check()
+    end)
 end)
