@@ -11,20 +11,34 @@ local WEATHER_NAMES = {
     [4] = "Miscellaneous",
 }
 
-local frame = CreateFrame("Frame", "KTWAFrame", UIParent, "BackdropTemplate")
+local frame = CreateFrame("Frame", "KTWAFrame", UIParent)
 frame:SetSize(280, 66)
 frame:SetFrameStrata("MEDIUM")
 frame:SetClampedToScreen(true)
 frame:SetMovable(true)
 frame:EnableMouse(true)
 frame:RegisterForDrag("LeftButton")
-frame:SetBackdrop({
-    bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
-    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-    tile = true, tileSize = 16, edgeSize = 12,
-    insets = { left = 3, right = 3, top = 3, bottom = 3 },
-})
-frame:SetBackdropColor(0, 0, 0, 0.7)
+
+local UI_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\ui\\"
+
+local function SetBGHexColor(texture, hex)
+    local color = hex:gsub("#", "")
+    texture:SetColorTexture(
+        tonumber(color:sub(1, 2), 16) / 255,
+        tonumber(color:sub(3, 4), 16) / 255,
+        tonumber(color:sub(5, 6), 16) / 255,
+        1
+    )
+end
+
+local background = frame:CreateTexture(nil, "BACKGROUND")
+background:SetAllPoints(frame)
+SetBGHexColor(background, "#5A67F5")
+
+local border = frame:CreateTexture(nil, "ARTWORK")
+border:SetTexture(UI_PATH .. "frame_1")
+border:SetSize(286, 72)
+border:SetPoint("CENTER")
 
 local function CreateLine(index)
     local line = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
