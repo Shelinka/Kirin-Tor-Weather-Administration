@@ -98,7 +98,14 @@ end
 
 local CLEAR = 0
 local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
-local CLEAR_FRAMES = { ICON_PATH .. "sun_shine", ICON_PATH .. "sun_shine_more" }
+local CLEAR_FRAMES_DAY = { ICON_PATH .. "sun_shine", ICON_PATH .. "sun_shine_more" }
+local CLEAR_FRAMES_NIGHT = { ICON_PATH .. "moon_shine", ICON_PATH .. "moon_shine_more" }
+
+-- Oh, moons! Did I overdo that? 
+local function IsNight()
+    local hour = GetGameTime()
+    return hour >= 19 or hour < 6
+end
 
 local clearframe = frame:CreateTexture(nil, "OVERLAY")
 clearframe:SetSize(32, 32)
@@ -113,7 +120,8 @@ local function UpdateClearframe(isClear)
         return
     end
     clearframeFrame = 3 - clearframeFrame
-    clearframe:SetTexture(CLEAR_FRAMES[clearframeFrame])
+    local frames = IsNight() and CLEAR_FRAMES_NIGHT or CLEAR_FRAMES_DAY
+    clearframe:SetTexture(frames[clearframeFrame])
     clearframe:Show()
 end
 
