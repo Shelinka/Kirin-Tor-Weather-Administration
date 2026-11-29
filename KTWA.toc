@@ -8,6 +8,7 @@
 ## X-Curse-Project-Name: <placeholder name>
 ## X-Curse-Project-ID: <placeholder number>
 
+Companions.lua
 KTWA.lua
 Observations.lua
 

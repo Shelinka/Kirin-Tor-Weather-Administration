@@ -40,6 +40,8 @@ border:SetTexture(UI_PATH .. "frame_1")
 border:SetSize(286, 72)
 border:SetPoint("CENTER")
 
+ns.AttachCompanion(frame, border)
+
 local function CreateLine(index)
     local line = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     line:SetPoint("TOPLEFT", 8, -6 - (index - 1) * 14)
