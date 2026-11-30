@@ -11,13 +11,13 @@ local WEATHER_NAMES = {
     [4] = "Miscellaneous",
 }
 
-local frame = CreateFrame("Frame", "KTWAFrame", UIParent)
-frame:SetSize(280, 66)
-frame:SetFrameStrata("MEDIUM")
-frame:SetClampedToScreen(true)
-frame:SetMovable(true)
-frame:EnableMouse(true)
-frame:RegisterForDrag("LeftButton")
+local widget = CreateFrame("Frame", "KTWAFrame", UIParent)
+widget:SetSize(280, 66)
+widget:SetFrameStrata("MEDIUM")
+widget:SetClampedToScreen(true)
+widget:SetMovable(true)
+widget:EnableMouse(true)
+widget:RegisterForDrag("LeftButton")
 
 local UI_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\ui\\"
 
@@ -30,22 +30,24 @@ local function SetBGHexColor(texture, hex, alpha)
         alpha or 1
     )
 end
+ns.SetBGHexColor = SetBGHexColor
 
-local background = frame:CreateTexture(nil, "BACKGROUND")
-background:SetAllPoints(frame)
+local background = widget:CreateTexture(nil, "BACKGROUND")
+background:SetAllPoints(widget)
 SetBGHexColor(background, "#000000", 0.75)
 
-local border = frame:CreateTexture(nil, "ARTWORK")
+local border = widget:CreateTexture(nil, "ARTWORK")
 border:SetTexture(UI_PATH .. "frame_1")
 border:SetSize(286, 72)
 border:SetPoint("CENTER")
 
-ns.AttachCompanion(frame, border)
+ns.AttachCompanion(widget, border)
+ns.CreateSettings(widget)
 
 local function CreateLine(index)
-    local line = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    local line = widget:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     line:SetPoint("TOPLEFT", 8, -6 - (index - 1) * 14)
-    line:SetPoint("RIGHT", frame, "RIGHT", -48, 0)
+    line:SetPoint("RIGHT", widget, "RIGHT", -48, 0)
     line:SetJustifyH("LEFT")
     line:SetWordWrap(false)
     return line
@@ -60,9 +62,9 @@ local SNOW = 2
 local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
 local SNOWFLAKE_FRAMES = { ICON_PATH .. "snowflake_base", ICON_PATH .. "snowflake_blue" }
 
-local snowflake = frame:CreateTexture(nil, "OVERLAY")
+local snowflake = widget:CreateTexture(nil, "OVERLAY")
 snowflake:SetSize(32, 32)
-snowflake:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
+snowflake:SetPoint("RIGHT", widget, "RIGHT", -8, 0)
 snowflake:Hide()
 
 local snowflakeFrame = 1
@@ -81,9 +83,9 @@ local RAIN = 1
 local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
 local RAIN_FRAMES = { ICON_PATH .. "rain1", ICON_PATH .. "rain2" }
 
-local raindrop = frame:CreateTexture(nil, "OVERLAY")
+local raindrop = widget:CreateTexture(nil, "OVERLAY")
 raindrop:SetSize(32, 32)
-raindrop:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
+raindrop:SetPoint("RIGHT", widget, "RIGHT", -8, 0)
 raindrop:Hide()
 
 local raindropFrame = 1
@@ -109,9 +111,9 @@ local function IsNight()
     return hour >= 19 or hour < 6
 end
 
-local clearframe = frame:CreateTexture(nil, "OVERLAY")
+local clearframe = widget:CreateTexture(nil, "OVERLAY")
 clearframe:SetSize(32, 32)
-clearframe:SetPoint("RIGHT", frame, "RIGHT", -8, 0)
+clearframe:SetPoint("RIGHT", widget, "RIGHT", -8, 0)
 clearframe:Hide()
 
 local clearframeFrame = 1
@@ -176,7 +178,7 @@ end
 
 
 local elapsed = 0
-frame:SetScript("OnUpdate", function(_, dt)
+widget:SetScript("OnUpdate", function(_, dt)
     elapsed = elapsed + dt
     if elapsed >= UPDATE_INTERVAL then
         elapsed = 0
@@ -184,18 +186,18 @@ frame:SetScript("OnUpdate", function(_, dt)
     end
 end)
 
-frame:SetScript("OnDragStart", function(self)
+widget:SetScript("OnDragStart", function(self)
     self:StartMoving()
 end)
 
-frame:SetScript("OnDragStop", function(self)
+widget:SetScript("OnDragStop", function(self)
     self:StopMovingOrSizing()
     local point, _, relativePoint, x, y = self:GetPoint()
     KTWA.position = { point, "UIParent", relativePoint, x, y }
 end)
 
-frame:RegisterEvent("ADDON_LOADED")
-frame:SetScript("OnEvent", function(self, event, addon)
+widget:RegisterEvent("ADDON_LOADED")
+widget:SetScript("OnEvent", function(self, event, addon)
     if addon ~= ADDON_NAME then
         return
     end
@@ -204,6 +206,10 @@ frame:SetScript("OnEvent", function(self, event, addon)
     local p = KTWA.position or DEFAULT_POINT
     self:ClearAllPoints()
     self:SetPoint(p[1], p[2], p[3], p[4], p[5])
+    if not ns.SelectCompanion(KTWA.companion or "Finnegan") then
+        ns.SelectCompanion("Finnegan")
+    end
+    ns.RefreshSettings()
     Refresh()
 end)
 
@@ -211,14 +217,14 @@ SlashCmdList["KTWA"] = function(msg)
     msg = strtrim(msg or ""):lower()
     if msg == "reset" then
         KTWA.position = nil
-        frame:ClearAllPoints()
-        frame:SetPoint(unpack(DEFAULT_POINT))
+        widget:ClearAllPoints()
+        widget:SetPoint(unpack(DEFAULT_POINT))
     elseif msg == "report" then
         ns.ShowReport()
     elseif msg == "unit" then
         ns.ChooseUnit()
     else
-        frame:SetShown(not frame:IsShown())
+        widget:SetShown(not widget:IsShown())
     end
 end
 SLASH_KTWA1 = "/ktwa"
