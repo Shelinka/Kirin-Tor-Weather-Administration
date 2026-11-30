@@ -81,7 +81,7 @@ end
 
 local RAIN = 1
 local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
-local RAIN_FRAMES = { ICON_PATH .. "rain1", ICON_PATH .. "rain2" }
+local RAIN_FRAMES = { ICON_PATH .. "rain_1", ICON_PATH .. "rain_2" }
 
 local raindrop = widget:CreateTexture(nil, "OVERLAY")
 raindrop:SetSize(32, 32)
