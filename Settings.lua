@@ -60,8 +60,8 @@ function ns.CreateSettings(widget)
     end
 
     local gear = CreateFrame("Button", nil, widget)
-    gear:SetSize(8, 8)
-    gear:SetPoint("BOTTOMRIGHT", widget, "BOTTOMRIGHT", -2, -1)
+    gear:SetSize(12, 12)
+    gear:SetPoint("BOTTOMRIGHT", widget, "BOTTOMRIGHT", 1, 1)
     gear:SetNormalTexture(ICON_PATH .. "lc-s")
     gear:Hide()
     gear:SetScript("OnClick", function()
