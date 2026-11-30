@@ -1,6 +1,6 @@
 local ADDON_NAME, ns = ...
 
-local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
+local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\companions\\"
 
 ns.companions = {
     { name = "Finnegan", icon = ICON_PATH .. "Finnegan", setup = function(companion) ns.SetupFinnegan(companion) end },

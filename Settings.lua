@@ -1,7 +1,6 @@
 local ADDON_NAME, ns = ...
 
 local UI_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\ui\\"
-local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
 local COMPANION_BUTTON_SIZE = 48
 local COMPANION_BUTTON_GAP = 12
 
@@ -62,7 +61,7 @@ function ns.CreateSettings(widget)
     local gear = CreateFrame("Button", nil, widget)
     gear:SetSize(12, 12)
     gear:SetPoint("BOTTOMRIGHT", widget, "BOTTOMRIGHT", 1, 1)
-    gear:SetNormalTexture(ICON_PATH .. "lc-s")
+    gear:SetNormalTexture(UI_PATH .. "lc-s")
     gear:Hide()
     gear:SetScript("OnClick", function()
         settings:SetShown(not settings:IsShown())

@@ -59,8 +59,8 @@ local zoneLine = CreateLine(3)
 local feelsLine = CreateLine(4)
 
 local SNOW = 2
-local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
-local SNOWFLAKE_FRAMES = { ICON_PATH .. "snowflake_base", ICON_PATH .. "snowflake_blue" }
+local WEATHER_ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\weather\\"
+local SNOWFLAKE_FRAMES = { WEATHER_ICON_PATH .. "snowflake_base", WEATHER_ICON_PATH .. "snowflake_blue" }
 
 local snowflake = widget:CreateTexture(nil, "OVERLAY")
 snowflake:SetSize(32, 32)
@@ -80,8 +80,7 @@ local function UpdateSnowflake(isSnowing)
 end
 
 local RAIN = 1
-local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
-local RAIN_FRAMES = { ICON_PATH .. "rain_1", ICON_PATH .. "rain_2" }
+local RAIN_FRAMES = { WEATHER_ICON_PATH .. "rain_1", WEATHER_ICON_PATH .. "rain_2" }
 
 local raindrop = widget:CreateTexture(nil, "OVERLAY")
 raindrop:SetSize(32, 32)
@@ -101,9 +100,8 @@ local function UpdateRaindrop(isRaining)
 end
 
 local CLEAR = 0
-local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
-local CLEAR_FRAMES_DAY = { ICON_PATH .. "sun_shine", ICON_PATH .. "sun_shine_more" }
-local CLEAR_FRAMES_NIGHT = { ICON_PATH .. "moon_shine", ICON_PATH .. "moon_shine_more" }
+local CLEAR_FRAMES_DAY = { WEATHER_ICON_PATH .. "sun_shine", WEATHER_ICON_PATH .. "sun_shine_more" }
+local CLEAR_FRAMES_NIGHT = { WEATHER_ICON_PATH .. "moon_shine", WEATHER_ICON_PATH .. "moon_shine_more" }
 
 -- Oh, moons! Did I overdo that? 
 local function IsNight()
