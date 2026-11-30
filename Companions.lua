@@ -5,6 +5,7 @@ local ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\"
 ns.companions = {
     { name = "Finnegan", icon = ICON_PATH .. "Finnegan", setup = function(companion) ns.SetupFinnegan(companion) end },
     { name = "Schnuckiputzie", icon = ICON_PATH .. "Schnuckiputzie", setup = function(companion) ns.SetupSchnuckiputzie(companion) end },
+    { name = "Nova", icon = ICON_PATH .. "Nova", setup = function(companion) ns.SetupNova(companion) end },
 }
 
 local companion

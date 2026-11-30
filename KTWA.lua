@@ -206,8 +206,8 @@ widget:SetScript("OnEvent", function(self, event, addon)
     local p = KTWA.position or DEFAULT_POINT
     self:ClearAllPoints()
     self:SetPoint(p[1], p[2], p[3], p[4], p[5])
-    if not ns.SelectCompanion(KTWA.companion or "Finnegan") then
-        ns.SelectCompanion("Finnegan")
+    if not ns.SelectCompanion(KTWA.companion or "Finnegan2") then
+        ns.SelectCompanion("Finnegan2")
     end
     ns.RefreshSettings()
     Refresh()

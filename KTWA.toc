@@ -11,6 +11,7 @@
 Companions.lua
 companions\Finnegan.lua
 companions\Schnuckiputzie.lua
+companions\Nova.lua
 Settings.lua
 KTWA.lua
 Observations.lua
