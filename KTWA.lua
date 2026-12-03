@@ -42,6 +42,7 @@ border:SetSize(286, 72)
 border:SetPoint("CENTER")
 
 ns.AttachCompanion(widget, border)
+ns.CreatePortal(widget)
 ns.CreateSettings(widget)
 
 local function CreateLine(index)
@@ -172,11 +173,13 @@ local function Refresh()
     zoneLine:SetText(("%s  |cffaaaaaa(ID %s)|r"):format(name or "?", id or "?"))
 
     feelsLine:SetText("|cffaaaaaaFeels like:|r " .. (ns.GetFeelsLike and ns.GetFeelsLike() or "no data"))
+    ns.RefreshPortal()
 end
 
 
 local elapsed = 0
 widget:SetScript("OnUpdate", function(_, dt)
+    ns.UpdatePortal(dt)
     elapsed = elapsed + dt
     if elapsed >= UPDATE_INTERVAL then
         elapsed = 0

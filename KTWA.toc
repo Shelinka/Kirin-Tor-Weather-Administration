@@ -13,6 +13,8 @@ companions\Finnegan.lua
 companions\Schnuckiputzie.lua
 companions\Nova.lua
 Settings.lua
+locations\Instances.lua
+Portal.lua
 KTWA.lua
 Observations.lua
 
