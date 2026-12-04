@@ -43,7 +43,8 @@ local function GetNearbyInstance()
         if instance.zone == mapID then
             local deltaX = (playerX - instance.x / 100) * mapWidth
             local deltaY = (playerY - instance.y / 100) * mapHeight
-            if deltaX * deltaX + deltaY * deltaY <= PROXIMITY_YARDS * PROXIMITY_YARDS then
+            local proximityYards = instance.proximity or PROXIMITY_YARDS
+            if deltaX * deltaX + deltaY * deltaY <= proximityYards * proximityYards then
                 return name, instance
             end
         end

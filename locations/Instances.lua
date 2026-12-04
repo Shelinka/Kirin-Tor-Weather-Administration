@@ -15,4 +15,19 @@ ns.instances = {
         y = 18,
         version = camelot,
     },
+    ["The Stockade"] = {
+        instanceID = 34,
+        zone = 1453,
+        x = 52,
+        y = 70,
+        version = camelot,
+        proximity = 20, -- realised stormwind is pretty small so ill have to add a value that lowers the portal icon showup logic
+    },
+    ["Gnomeragan"] = {
+        instanceID = 90,
+        zone = 1426,
+        x = 24,
+        y = 39,
+        version = camelot,
+    },
 }
