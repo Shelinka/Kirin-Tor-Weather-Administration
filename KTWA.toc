@@ -14,7 +14,10 @@ companions\Schnuckiputzie.lua
 companions\Nova.lua
 Settings.lua
 locations\Instances.lua
+locations\Decorations.lua
+Frame.lua
 Portal.lua
+Decorations.lua
 KTWA.lua
 Observations.lua
 

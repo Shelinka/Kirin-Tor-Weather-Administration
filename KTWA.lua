@@ -19,8 +19,6 @@ widget:SetMovable(true)
 widget:EnableMouse(true)
 widget:RegisterForDrag("LeftButton")
 
-local UI_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\ui\\"
-
 local function SetBGHexColor(texture, hex, alpha)
     local color = hex:gsub("#", "")
     texture:SetColorTexture(
@@ -36,13 +34,11 @@ local background = widget:CreateTexture(nil, "BACKGROUND")
 background:SetAllPoints(widget)
 SetBGHexColor(background, "#000000", 0.75)
 
-local border = widget:CreateTexture(nil, "ARTWORK")
-border:SetTexture(UI_PATH .. "frame_1")
-border:SetSize(286, 72)
-border:SetPoint("CENTER")
+local border = ns.CreateWidgetFrame(widget)
 
 ns.AttachCompanion(widget, border)
 ns.CreatePortal(widget)
+ns.CreateDecorations(widget)
 ns.CreateSettings(widget)
 
 local function CreateLine(index)
@@ -171,6 +167,7 @@ local function Refresh()
 
     local name, id = GetLocation()
     zoneLine:SetText(("%s  |cffaaaaaa(ID %s)|r"):format(name or "?", id or "?"))
+    ns.RefreshDecorations(id)
 
     feelsLine:SetText("|cffaaaaaaFeels like:|r " .. (ns.GetFeelsLike and ns.GetFeelsLike() or "no data"))
     ns.RefreshPortal()
