@@ -103,7 +103,7 @@ local CLEAR_FRAMES_NIGHT = { WEATHER_ICON_PATH .. "moon_shine", WEATHER_ICON_PAT
 -- Oh, moons! Did I overdo that? 
 local function IsNight()
     local hour = GetGameTime()
-    return hour >= 19 or hour < 6
+    return hour >= 20 or hour < 6
 end
 
 local clearframe = widget:CreateTexture(nil, "OVERLAY")
