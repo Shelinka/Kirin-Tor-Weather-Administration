@@ -6,4 +6,9 @@ ns.decorations = {
         version = "camelot",
         file = "sv.tga",
     },
+    ["Dustwallow Marsh"] = {
+        zone = 1445,
+        version = "camelot",
+        file = "dustmarsh.tga",
+    }
 }
