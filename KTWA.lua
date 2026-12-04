@@ -3,6 +3,10 @@ local ADDON_NAME, ns = ...
 local UPDATE_INTERVAL = 1
 local DEFAULT_POINT = { "CENTER", "UIParent", "CENTER", 0, 0 }
 
+-- TODO: either make a font, which is unrealistic or figure out if this is something i wanna use instead of Blizz's default options
+local WIDGET_FONT = "Interface\\AddOns\\" .. ADDON_NAME .. "\\fonts\\PixelDigivolve.ttf" -- https://www.fontspace.com/pixel-digivolve-font-f22012
+local WIDGET_FONT_SIZE = 9
+
 local WEATHER_NAMES = {
     [0] = "Clear",
     [1] = "Rain",
@@ -32,7 +36,7 @@ ns.SetBGHexColor = SetBGHexColor
 
 local background = widget:CreateTexture(nil, "BACKGROUND")
 background:SetAllPoints(widget)
-SetBGHexColor(background, "#000000", 0.75)
+SetBGHexColor(background, "#000000", 0.1) -- bg color and opacity
 
 local border = ns.CreateWidgetFrame(widget)
 
@@ -43,6 +47,7 @@ ns.CreateSettings(widget)
 
 local function CreateLine(index)
     local line = widget:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    line:SetFont(WIDGET_FONT, WIDGET_FONT_SIZE, "")
     line:SetPoint("TOPLEFT", 8, -6 - (index - 1) * 14)
     line:SetPoint("RIGHT", widget, "RIGHT", -48, 0)
     line:SetJustifyH("LEFT")
