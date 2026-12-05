@@ -30,4 +30,18 @@ ns.instances = {
         y = 39,
         version = camelot,
     },
+    ["The Shaper's Terrace"] = {
+        instanceID = 3001,
+        zone = 1449,
+        x = 49,
+        y = 6,
+        version = camelot,
+    },
+    ["Krol'dok Stronghold"] = {
+        instanceID = 123, -- TODO check ID
+        zone = 2548,
+        x = 37,
+        y = 38,
+        version = camelot,
+    },
 }
