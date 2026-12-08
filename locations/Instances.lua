@@ -44,4 +44,12 @@ ns.instances = {
         y = 38,
         version = camelot,
     },
+    ["Drowned City"] = {
+        instanceID = 2970,
+        zone = 1434,
+        proximity = 200,
+        x = 21,
+        y = 27,
+        version = camelot,
+    },
 }
