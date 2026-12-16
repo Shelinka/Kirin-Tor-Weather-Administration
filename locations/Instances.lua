@@ -38,7 +38,7 @@ ns.instances = {
         version = camelot,
     },
     ["Krol'dok Stronghold"] = {
-        instanceID = 123, -- TODO check ID
+        instanceID = 3039,
         zone = 2548,
         x = 37,
         y = 38,
