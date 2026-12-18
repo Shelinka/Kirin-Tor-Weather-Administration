@@ -15,6 +15,7 @@ companions\Nova.lua
 Settings.lua
 locations\Instances.lua
 locations\Decorations.lua
+weather\Predictions.lua
 Frame.lua
 Portal.lua
 Decorations.lua
