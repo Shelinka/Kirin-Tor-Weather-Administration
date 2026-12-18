@@ -1,7 +1,5 @@
 /sprites
 /logic
-/weather/*
-!/weather/Predictions.lua
 /tests
 /cf
 /import
