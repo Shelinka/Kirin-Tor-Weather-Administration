@@ -6,6 +6,7 @@ local DEFAULT_POINT = { "CENTER", "UIParent", "CENTER", 0, 0 }
 -- TODO: either make a font, which is unrealistic or figure out if this is something i wanna use instead of Blizz's default options
 local WIDGET_FONT = "Interface\\AddOns\\" .. ADDON_NAME .. "\\fonts\\PixelDigivolve.ttf" -- https://www.fontspace.com/pixel-digivolve-font-f22012
 local WIDGET_FONT_SIZE = 9
+ns.WIDGET_FONT = WIDGET_FONT
 
 local WEATHER_NAMES = {
     [0] = "Clear",
@@ -23,16 +24,24 @@ widget:SetMovable(true)
 widget:EnableMouse(true)
 widget:RegisterForDrag("LeftButton")
 
-local function SetBGHexColor(texture, hex, alpha)
+local function GetHexColor(hex)
     local color = hex:gsub("#", "")
-    texture:SetColorTexture(
+    return
         tonumber(color:sub(1, 2), 16) / 255,
         tonumber(color:sub(3, 4), 16) / 255,
-        tonumber(color:sub(5, 6), 16) / 255,
-        alpha or 1
-    )
+        tonumber(color:sub(5, 6), 16) / 255
+end
+
+local function SetBGHexColor(texture, hex, alpha)
+    local red, green, blue = GetHexColor(hex)
+    texture:SetColorTexture(red, green, blue, alpha or 1)
 end
 ns.SetBGHexColor = SetBGHexColor
+
+function ns.SetTextHexColor(fontString, hex, alpha)
+    local red, green, blue = GetHexColor(hex)
+    fontString:SetTextColor(red, green, blue, alpha or 1)
+end
 
 local background = widget:CreateTexture(nil, "BACKGROUND")
 background:SetAllPoints(widget)

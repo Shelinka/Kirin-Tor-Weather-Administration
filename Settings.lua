@@ -61,7 +61,26 @@ function ns.CreateSettings(widget)
     local gear = CreateFrame("Button", nil, widget)
     gear:SetSize(12, 12)
     gear:SetPoint("BOTTOMRIGHT", widget, "BOTTOMRIGHT", 1, 1)
-    gear:SetNormalTexture(UI_PATH .. "lc-s")
+
+    local gearBorders = {
+        { "TOPLEFT", "TOPRIGHT", 12, 1 },
+        { "BOTTOMLEFT", "BOTTOMRIGHT", 12, 1 },
+        { "TOPLEFT", "BOTTOMLEFT", 1, 12 },
+        { "TOPRIGHT", "BOTTOMRIGHT", 1, 12 },
+    }
+    for _, border in ipairs(gearBorders) do
+        local edge = gear:CreateTexture(nil, "BACKGROUND")
+        edge:SetSize(border[3], border[4])
+        edge:SetPoint(border[1], gear, border[1])
+        ns.SetBGHexColor(edge, "#b9bcb6")
+    end
+
+    local gearText = gear:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    gearText:SetFont(ns.WIDGET_FONT, 10, "")
+    ns.SetTextHexColor(gearText, "#985629")
+    gearText:SetText("S")
+    gearText:SetPoint("CENTER", gear, "CENTER", 2, 0)
+
     gear:Hide()
     gear:SetScript("OnClick", function()
         settings:SetShown(not settings:IsShown())
