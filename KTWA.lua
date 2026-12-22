@@ -5,8 +5,8 @@ local DEFAULT_POINT = { "CENTER", "UIParent", "CENTER", 0, 0 }
 
 -- TODO: either make a font, which is unrealistic or figure out if this is something i wanna use instead of Blizz's default options
 local WIDGET_FONT = "Interface\\AddOns\\" .. ADDON_NAME .. "\\fonts\\PixelDigivolve.ttf" -- https://www.fontspace.com/pixel-digivolve-font-f22012
-local WIDGET_LOCATION_FONT_SIZE = 24
-local WIDGET_SMALL_FONT_SIZE = 20
+local WIDGET_LOCATION_FONT_SIZE = 14
+local WIDGET_SMALL_FONT_SIZE = 10
 ns.WIDGET_FONT = WIDGET_FONT
 
 local WEATHER_NAMES = {
