@@ -5,7 +5,8 @@ local DEFAULT_POINT = { "CENTER", "UIParent", "CENTER", 0, 0 }
 
 -- TODO: either make a font, which is unrealistic or figure out if this is something i wanna use instead of Blizz's default options
 local WIDGET_FONT = "Interface\\AddOns\\" .. ADDON_NAME .. "\\fonts\\PixelDigivolve.ttf" -- https://www.fontspace.com/pixel-digivolve-font-f22012
-local WIDGET_FONT_SIZE = 9
+local WIDGET_LOCATION_FONT_SIZE = 24
+local WIDGET_SMALL_FONT_SIZE = 20
 ns.WIDGET_FONT = WIDGET_FONT
 
 local WEATHER_NAMES = {
@@ -54,20 +55,26 @@ ns.CreatePortal(widget)
 ns.CreateDecorations(widget)
 ns.CreateSettings(widget)
 
-local function CreateLine(index)
-    local line = widget:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    line:SetFont(WIDGET_FONT, WIDGET_FONT_SIZE, "")
-    line:SetPoint("TOPLEFT", 8, -6 - (index - 1) * 14)
-    line:SetPoint("RIGHT", widget, "RIGHT", -48, 0)
-    line:SetJustifyH("LEFT")
-    line:SetWordWrap(false)
-    return line
+local function CreateText(point, relativePoint, x, y, fontSize, justifyH)
+    local text = widget:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    text:SetFont(WIDGET_FONT, fontSize, "")
+    text:SetPoint(point, widget, relativePoint, x, y)
+    text:SetJustifyH(justifyH)
+    text:SetWordWrap(false)
+    return text
 end
 
-local timeLine = CreateLine(1)
-local weatherLine = CreateLine(2)
-local zoneLine = CreateLine(3)
-local feelsLine = CreateLine(4)
+local locationText = CreateText("TOPLEFT", "TOPLEFT", 2, -2, WIDGET_LOCATION_FONT_SIZE, "LEFT")
+local timeText = CreateText("BOTTOMLEFT", "BOTTOMLEFT", 2, 2, WIDGET_SMALL_FONT_SIZE, "LEFT")
+local temperatureText = CreateText("TOPRIGHT", "TOPRIGHT", -2, -2, WIDGET_LOCATION_FONT_SIZE, "RIGHT")
+local weatherNameText = CreateText("TOP", "TOP", 0, -2, WIDGET_LOCATION_FONT_SIZE, "CENTER")
+local advisoryText = CreateText("BOTTOM", "BOTTOM", 0, 2, WIDGET_SMALL_FONT_SIZE, "CENTER")
+
+locationText:SetWidth(90)
+temperatureText:SetWidth(90)
+weatherNameText:SetWidth(100)
+timeText:SetWidth(90)
+advisoryText:SetWidth(100)
 
 local SNOW = 2
 local WEATHER_ICON_PATH = "Interface\\AddOns\\" .. ADDON_NAME .. "\\icons\\weather\\"
@@ -75,7 +82,7 @@ local SNOWFLAKE_FRAMES = { WEATHER_ICON_PATH .. "snowflake_base", WEATHER_ICON_P
 
 local snowflake = widget:CreateTexture(nil, "OVERLAY")
 snowflake:SetSize(32, 32)
-snowflake:SetPoint("RIGHT", widget, "RIGHT", -8, 0)
+snowflake:SetPoint("BOTTOMRIGHT", widget, "BOTTOMRIGHT", -2, 2)
 snowflake:Hide()
 
 local snowflakeFrame = 1
@@ -95,7 +102,7 @@ local RAIN_FRAMES = { WEATHER_ICON_PATH .. "rain_1", WEATHER_ICON_PATH .. "rain_
 
 local raindrop = widget:CreateTexture(nil, "OVERLAY")
 raindrop:SetSize(32, 32)
-raindrop:SetPoint("RIGHT", widget, "RIGHT", -8, 0)
+raindrop:SetPoint("BOTTOMRIGHT", widget, "BOTTOMRIGHT", -2, 2)
 raindrop:Hide()
 
 local raindropFrame = 1
@@ -122,7 +129,7 @@ end
 
 local clearframe = widget:CreateTexture(nil, "OVERLAY")
 clearframe:SetSize(32, 32)
-clearframe:SetPoint("RIGHT", widget, "RIGHT", -8, 0)
+clearframe:SetPoint("BOTTOMRIGHT", widget, "BOTTOMRIGHT", -2, 2)
 clearframe:Hide()
 
 local clearframeFrame = 1
@@ -171,19 +178,20 @@ local function GetLocation()
 end
 
 local function Refresh()
-    timeLine:SetText(("%02d:%02d  Server time"):format(GetGameTime()))
+    timeText:SetText(("%02d:%02d"):format(GetGameTime()))
 
     local weather, density, weatherType = GetWeather()
-    weatherLine:SetText(("%s  |cffaaaaaaDensity:|r %s"):format(weather, density and ("%.2f"):format(density) or "?"))
+    weatherNameText:SetText(weather)
     UpdateSnowflake(weatherType == SNOW)
     UpdateRaindrop(weatherType == RAIN)
     UpdateClearframe(weatherType == CLEAR)
 
     local name, id = GetLocation()
-    zoneLine:SetText(("%s  |cffaaaaaa(ID %s)|r"):format(name or "?", id or "?"))
+    locationText:SetText(name or "?")
     ns.RefreshDecorations(id)
 
-    feelsLine:SetText("|cffaaaaaaFeels like:|r " .. (ns.GetFeelsLike and ns.GetFeelsLike() or "no data"))
+    temperatureText:SetText(ns.GetReportedTemperature and ns.GetReportedTemperature() or "No data")
+    advisoryText:SetText(ns.GetSignificantInfo and ns.GetSignificantInfo() or "")
     ns.RefreshPortal()
 end
 

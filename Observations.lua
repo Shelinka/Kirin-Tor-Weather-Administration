@@ -337,6 +337,41 @@ function ns.GetFeelsLike()
     return temperature .. " | " .. table.concat(details, ", ")
 end
 
+-- temporary temperature reading from collected observations, will eventually fetch our collected data
+-- displaed in top right corner of the widget
+-- let' see if it works kek
+
+function ns.GetReportedTemperature()
+    local ctx = GetContext()
+    local record = ctx and FindReportedRecord(ctx)
+    if not record then
+        return "No data"
+    end
+
+    local report = record.reports[#record.reports]
+    if report.unit then
+        return ("%s°%s"):format(report.temperature, report.unit)
+    end
+    return tostring(report.temperature)
+end
+
+function ns.GetSignificantInfo()
+    local ctx = GetContext()
+    local record = ctx and FindReportedRecord(ctx)
+    if not record then
+        return ""
+    end
+
+    local report = record.reports[#record.reports]
+    local details = {}
+    for _, text in ipairs({ report.looks or "", report.notes or "" }) do
+        if text ~= "" then
+            details[#details + 1] = text
+        end
+    end
+    return table.concat(details, ", ")
+end
+
 -- logging of all visited zones to know their map IDs and name, some zones will likely have different IDs between retail and forever
 -- this way we can keep track of which zones we still need data from etc.
 local function LogZone()
